@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="TravelSmart - Encuentra tu destino perfecto" />
+    <meta name="theme-color" content="#6c5ce7" />
+    <title>TravelSmart ✦ Formulario</title>
+
+    <!-- Google Fonts Premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!-- CSS Unificado (el mismo del index) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/Formulario.css') }}" />
+
+    <!-- Estilos extra específicos para el formulario -->
+    
+</head>
+<body>
+    <!-- Fondo de partículas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ========== NAVBAR ========== -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <div class="logo-icon">✈️</div>
+                <div class="brand-text">
+                    <h1>TravelSmart</h1>
+                    <p>Recomendación Inteligente</p>
+                </div>
+            </div>
+
+            <nav class="navbar-menu">
+                <a href="/" class="nav-link">Inicio</a>
+                <a href="/formulario" class="nav-link active">Buscar</a>
+                <a href="/about" class="nav-link">Sistema</a>
+            </nav>
+
+            <div class="navbar-actions">
+                <button id="theme-toggle" class="theme-btn" aria-label="Cambiar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="/formulario" class="btn-primary-sm">Comenzar</a>
+            </div>
+
+            <button class="menu-toggle" aria-label="Menú">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========== FORMULARIO ========== -->
+    <section class="form-section">
+        <div class="form-container">
+            <div class="form-header">
+                <h2>✧ Cuéntanos tus preferencias</h2>
+                <p>Completa el formulario y descubre tu destino ideal</p>
+            </div>
+
+            <form action="/recomendacion" method="POST">
+                <!-- Presupuesto -->
+                <div class="form-group">
+                    <label for="presupuesto">Presupuesto <span class="required">*</span></label>
+                    <select id="presupuesto" name="presupuesto" class="form-control" required>
+                        <option value="">Selecciona un rango</option>
+                        <option value="bajo">💰 Bajo (S/ 500 - 1500)</option>
+                        <option value="medio">💰💰 Medio (S/ 1500 - 3500)</option>
+                        <option value="alto">💰💰💰 Alto (S/ 3500 - 6000)</option>
+                        <option value="premium">💎 Premium (S/ 6000+)</option>
+                    </select>
+                </div>
+
+                <!-- Duración -->
+                <div class="form-group">
+                    <label for="duracion">Duración del viaje <span class="required">*</span></label>
+                    <select id="duracion" name="duracion" class="form-control" required>
+                        <option value="">Selecciona una duración</option>
+                        <option value="corta">🌄 1 - 3 días</option>
+                        <option value="media">🏞️ 4 - 7 días</option>
+                        <option value="larga">🌊 8 - 14 días</option>
+                        <option value="extensa">🗺️ 15+ días</option>
+                    </select>
+                </div>
+
+                <!-- Tipo de viaje -->
+                <div class="form-group">
+                    <label for="tipo_viaje">Tipo de viaje <span class="required">*</span></label>
+                    <select id="tipo_viaje" name="tipo_viaje" class="form-control" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="cultural">🏛️ Cultural</option>
+                        <option value="aventura">🧗 Aventura</option>
+                        <option value="playa">🏖️ Playa</option>
+                        <option value="naturaleza">🌿 Naturaleza</option>
+                        <option value="gastronomico">🍜 Gastronómico</option>
+                        <option value="relax">🧘 Relax</option>
+                    </select>
+                </div>
+
+                <!-- Clima preferido -->
+                <div class="form-group">
+                    <label for="clima">Clima preferido <span class="required">*</span></label>
+                    <select id="clima" name="clima" class="form-control" required>
+                        <option value="">Selecciona un clima</option>
+                        <option value="calido">☀️ Cálido (20-30°C)</option>
+                        <option value="templado">🌤️ Templado (15-22°C)</option>
+                        <option value="frio">❄️ Frío (5-15°C)</option>
+                        <option value="muy_frio">🥶 Muy frío (0-5°C)</option>
+                    </select>
+                </div>
+
+                <!-- Actividades favoritas (múltiple) -->
+                <div class="form-group">
+                    <label>Actividades favoritas <span class="required">*</span></label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="act_senderismo" name="actividades" value="senderismo" />
+                            <label for="act_senderismo">🥾 Senderismo</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="act_museos" name="actividades" value="museos" />
+                            <label for="act_museos">🏛️ Museos</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="act_gastronomia" name="actividades" value="gastronomia" />
+                            <label for="act_gastronomia">🍽️ Gastronomía</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="act_natacion" name="actividades" value="natacion" />
+                            <label for="act_natacion">🏊 Natación</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="act_fotografia" name="actividades" value="fotografia" />
+                            <label for="act_fotografia">📸 Fotografía</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="act_vida_nocturna" name="actividades" value="vida_nocturna" />
+                            <label for="act_vida_nocturna">🌃 Vida nocturna</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grupo de viajantes (radio) -->
+                <div class="form-group">
+                    <label>Grupo de viajantes <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="grupo_solo" name="grupo" value="solo" required />
+                            <label for="grupo_solo">🧑 Solo</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="grupo_pareja" name="grupo" value="pareja" />
+                            <label for="grupo_pareja">❤️ Pareja</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="grupo_amigos" name="grupo" value="amigos" />
+                            <label for="grupo_amigos">👥 Amigos</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="grupo_familia" name="grupo" value="familia" />
+                            <label for="grupo_familia">👨‍👩‍👧‍👦 Familia</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Género (opcional) -->
+                <div class="form-group">
+                    <label for="genero">Género (opcional)</label>
+                    <select id="genero" name="genero" class="form-control">
+                        <option value="">Prefiero no decirlo</option>
+                        <option value="femenino">Femenino</option>
+                        <option value="masculino">Masculino</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-compass"></i> Obtener recomendación
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col"><h4>TravelSmart</h4><p>Sistema inteligente de recomendación de destinos turísticos basado en 3 paradigmas de programación.</p></div>
+                <div class="footer-col"><h4>Navegación</h4><ul><li><a href="/">Inicio</a></li><li><a href="/formulario">Buscar</a></li><li><a href="/about">Sistema</a></li></ul></div>
+                <div class="footer-col"><h4>Información</h4><ul><li><a href="#proceso">Cómo Funciona</a></li><li><a href="/about">Sobre el Sistema</a></li><li><a href="#">Política de Privacidad</a></li></ul></div>
+                <div class="footer-col"><h4>Contacto</h4><p>Desarrollado con tecnología moderna</p><p>Flask • Python • Inteligencia Artificial</p></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2024 TravelSmart. Todos los derechos reservados.</p></div>
+        </div>
+    </footer>
+
+    <!-- ========== SCRIPTS (Tema, partículas, etc.) ========== -->
+
+    <!-- Tu main.js (si existe) -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/Formulario.js') }}"></script>
+</body>
+</html>

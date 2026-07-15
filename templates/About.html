@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="TravelSmart - Conoce el sistema inteligente de recomendación de destinos" />
+    <meta name="theme-color" content="#6c5ce7" />
+    <title>TravelSmart ✦ Sobre el Sistema</title>
+
+    <!-- Google Fonts Premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!-- CSS Unificado -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/About.css') }}" />
+
+    <!-- Estilos extra específicos para about (se integran con el CSS unificado) -->
+    
+</head>
+<body>
+    <!-- Fondo de partículas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ========== NAVBAR ========== -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <div class="logo-icon">✈️</div>
+                <div class="brand-text">
+                    <h1>TravelSmart</h1>
+                    <p>Recomendación Inteligente</p>
+                </div>
+            </div>
+
+            <nav class="navbar-menu">
+                <a href="/" class="nav-link">Inicio</a>
+                <a href="/formulario" class="nav-link">Buscar</a>
+                <a href="/about" class="nav-link active">Sistema</a>
+            </nav>
+
+            <div class="navbar-actions">
+                <button id="theme-toggle" class="theme-btn" aria-label="Cambiar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="/formulario" class="btn-primary-sm">Comenzar</a>
+            </div>
+
+            <button class="menu-toggle" aria-label="Menú">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========== ABOUT SECTION ========== -->
+    <section class="about-section">
+        <div class="section-header">
+            <h1>🧠 Sobre el Sistema</h1>
+            <p>Conoce cómo TravelSmart utiliza tecnología avanzada para encontrar tu destino perfecto</p>
+        </div>
+
+        <!-- Paradigmas -->
+        <div class="paradigms-container">
+            <div class="paradigm-card">
+                <div class="paradigm-icon">🏗️</div>
+                <h3>Imperativo / OO</h3>
+                <p>
+                    <strong>Controlador Principal:</strong> Manejo del flujo de la aplicación, eventos e interacción desde la interfaz web.
+                </p>
+            </div>
+
+            <div class="paradigm-card">
+                <div class="paradigm-icon">⚙️</div>
+                <h3>Funcional</h3>
+                <p>
+                    <strong>Procesamiento de Datos:</strong> Funciones puras para filtrado, ranking y procesamiento usando <code>map()</code>, <code>filter()</code>, <code>reduce()</code>.
+                </p>
+            </div>
+
+            <div class="paradigm-card">
+                <div class="paradigm-icon">🧠</div>
+                <h3>Lógico</h3>
+                <p>
+                    <strong>Reglas e Inferencias:</strong> Sistema de reglas para determinar compatibilidad usando <code>pyDatalog</code>.
+                </p>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="about-cta">
+            <h2>¿Listo para encontrar tu destino perfecto?</h2>
+            <a href="/formulario" class="btn btn-primary btn-large">Comenzar ahora</a>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col"><h4>TravelSmart</h4><p>Sistema inteligente de recomendación de destinos turísticos basado en 3 paradigmas de programación.</p></div>
+                <div class="footer-col"><h4>Navegación</h4><ul><li><a href="/">Inicio</a></li><li><a href="/formulario">Buscar</a></li><li><a href="/about">Sistema</a></li></ul></div>
+                <div class="footer-col"><h4>Información</h4><ul><li><a href="#proceso">Cómo Funciona</a></li><li><a href="/about">Sobre el Sistema</a></li><li><a href="#">Política de Privacidad</a></li></ul></div>
+                <div class="footer-col"><h4>Contacto</h4><p>Desarrollado con tecnología moderna</p><p>Flask • Python • Inteligencia Artificial</p></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2024 TravelSmart. Todos los derechos reservados.</p></div>
+        </div>
+    </footer>
+
+    <!-- ========== SCRIPTS (Tema, partículas, menú) ========== -->
+
+    <!-- Tu main.js (si existe) -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/About.js') }}"></script>
+</body>
+</html>

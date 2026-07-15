@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Destino Perfecto - TravelSmart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/Recomendacion.css') }}" />
+</head>
+<body>
+    <!-- HEADER/NAVBAR -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <div class="logo-icon">⚡</div>
+                <span>TravelSmart</span>
+            </div>
+            <nav class="navbar-menu">
+                <a href="/" class="nav-link">Inicio</a>
+                <a href="/formulario" class="nav-link">Buscar</a>
+                <a href="/about" class="nav-link">Sobre el Sistema</a>
+            </nav>
+            <div class="navbar-buttons">
+                <a href="/formulario" class="btn btn-primary">Buscar</a>
+            </div>
+            <button class="menu-toggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- RECOMENDACIÓN SECTION -->
+    <section class="recommendation-section">
+        <div class="recommendation-header">
+            <h1 id="recTitle">Tu destino ideal es...</h1>
+            <p id="recSubtitle">Basado en tus 6 preferencias seleccionadas</p>
+        </div>
+
+        <!-- MAIN RECOMMENDATION CARD -->
+        <div class="main-recommendation">
+            <div id="recImage" class="recommendation-image-large"></div>
+            <div class="recommendation-overlay">
+                <div class="recommendation-tags" id="recTags"></div>
+            </div>
+            <div class="recommendation-badge-large">
+                <div class="badge-circle" id="recScore">99%</div>
+                <span class="badge-title">Compatibilidad</span>
+            </div>
+            <div class="recommendation-info">
+                <h2 id="recName">Cusco</h2>
+                <p id="recLocation">📍 Perú</p>
+            </div>
+        </div>
+
+        <div class="recommendation-details">
+            <!-- INFORMACIÓN SOBRE EL DESTINO -->
+            <div class="details-section">
+                <div class="details-header">
+                    <div class="section-icon">ℹ️</div>
+                    <h3>Sobre el destino</h3>
+                </div>
+                <p id="recDescription"></p>
+            </div>
+
+            <!-- POR QUÉ ESTE DESTINO -->
+            <div class="details-section">
+                <div class="details-header">
+                    <div class="section-icon">✓</div>
+                    <h3>¿Por qué este destino?</h3>
+                </div>
+                <ul id="recReasons" class="reasons-list"></ul>
+            </div>
+
+            <!-- DESTACADOS -->
+            <div class="highlights-section">
+                <div class="highlight-box" id="highlightBudget">
+                    <div class="highlight-icon">💰</div>
+                    <span class="highlight-label">Presupuesto</span>
+                    <span class="highlight-value">Alto</span>
+                </div>
+                <div class="highlight-box" id="highlightDuration">
+                    <div class="highlight-icon">📅</div>
+                    <span class="highlight-label">Duración</span>
+                    <span class="highlight-value">9 días</span>
+                </div>
+                <div class="highlight-box" id="highlightGroup">
+                    <div class="highlight-icon">👥</div>
+                    <span class="highlight-label">Acompañantes</span>
+                    <span class="highlight-value">Amigos</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ALTERNATIVAS -->
+        <div class="alternatives-section">
+            <h3>Otros destinos que podrían interesarte</h3>
+            <div class="alternatives-grid" id="alternativesContainer"></div>
+        </div>
+
+        <!-- BOTÓN NUEVA BÚSQUEDA -->
+        <div class="new-search-button">
+            <a href="#" id="newSearchBtn" class="btn btn-primary btn-large">
+                <span class="btn-icon">🔍</span>
+                Realizar otra búsqueda
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo-icon">⚡</div>
+                <span>TravelSmart</span>
+            </div>
+            <p>Sistema inteligente de recomendación de destinos turísticos</p>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 TravelSmart. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/Recomendacion.js') }}"></script>
+    
+</body>
+</html>

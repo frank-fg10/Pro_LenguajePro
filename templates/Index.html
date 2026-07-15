@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="TravelSmart - Sistema inteligente de recomendación de destinos" />
+    <meta name="theme-color" content="#6c5ce7" />
+    <title>TravelSmart ✦ Destino Perfecto</title>
+
+    <!-- Google Fonts Premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!-- CSS ÚNICO (reemplaza tu style.css) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/Index.css') }}" />
+</head>
+<body>
+    <!-- Fondo de partículas -->
+    <canvas id="particles-canvas"></canvas>
+
+<!-- ========== NAVBAR ========== -->
+<header class="navbar">
+    <div class="navbar-container">
+        <div class="navbar-brand">
+            <div class="logo-icon">
+             <img src="{{ url_for('static', filename='imagenes/logo_avion.png') }}" alt="TravelSmart Logo">
+            </div>
+
+            <div class="brand-text">
+                <h1>TravelSmart</h1>
+                <p>Recomendación Inteligente</p>
+            </div>
+        </div>
+
+            <nav class="navbar-menu">
+                <a href="/" class="nav-link active">Inicio</a>
+                <a href="/formulario" class="nav-link">Buscar</a>
+                <a href="/about" class="nav-link">Sistema</a>
+            </nav>
+
+            <div class="navbar-actions">
+                <button id="theme-toggle" class="theme-btn" aria-label="Cambiar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="/formulario" class="btn-primary-sm">Comenzar</a>
+            </div>
+
+            <button class="menu-toggle" aria-label="Menú">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero-premium">
+        <div class="hero-background">
+            <div class="gradient-blob blob-1"></div>
+            <div class="gradient-blob blob-2"></div>
+            <div class="gradient-blob blob-3"></div>
+        </div>
+        <div class="hero-container">
+            <div class="hero-left">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    Tecnología de Recomendación Avanzada
+                </div>
+                <h1 class="hero-title">
+                    Encuentra tu destino <span class="gradient-text">ideal</span> con IA
+                </h1>
+                <p class="hero-subtitle">
+                    TravelSmart utiliza algoritmos inteligentes para analizar tus preferencias y
+                    recomendarte el destino perfecto. Combina paradigmas imperativo, funcional y
+                    lógico para resultados precisos.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat"><div class="stat-number">11+</div><div class="stat-label">Destinos</div></div>
+                    <div class="stat"><div class="stat-number">6</div><div class="stat-label">Dimensiones</div></div>
+                    <div class="stat"><div class="stat-number">99%</div><div class="stat-label">Precisión</div></div>
+                </div>
+                <div class="hero-cta">
+                    <a href="/formulario" class="btn btn-primary">Obtener Recomendación <span class="icon">→</span></a>
+                    <a href="#proceso" class="btn btn-secondary">Ver Cómo Funciona</a>
+                </div>
+            </div>
+            <div class="hero-right">
+
+
+                <div class="hero-card">
+
+    <div class="card-image-container">
+        <img
+            src="https://upload.wikimedia.org/wikipedia/commons/c/ca/Machu_Picchu%2C_Peru_%282018%29.jpg"
+            alt="Cusco"
+            class="card-image">
+    </div>
+
+    <div class="card-header">
+        <div class="card-badge">81%</div>
+    </div>
+
+    <div class="card-content">
+        <h3>Cusco, Perú</h3>
+        <p>Compatibilidad: Muy Alta</p>
+
+        <div class="card-tags">
+            <span class="tag">Cultural</span>
+            <span class="tag">Histórico</span>
+        </div>
+    </div>
+
+</div>
+
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== POTENCIA INTELIGENTE (FEATURES) ========== -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>⚡ Potencia Inteligente</h2>
+                <p>Tres paradigmas de programación trabajando en conjunto</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🏗️</div>
+                    <h3>Imperativo / OO</h3>
+                    <p>Controlador central que orquesta el flujo de la aplicación y maneja todos los eventos de usuario.</p>
+                    <div class="feature-glow"></div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚙️</div>
+                    <h3>Funcional</h3>
+                    <p>Funciones puras con <code>map</code>, <code>filter</code> y <code>reduce</code> para procesamiento de datos sin efectos secundarios.</p>
+                    <div class="feature-glow"></div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🧠</div>
+                    <h3>Lógico</h3>
+                    <p>6 reglas de inferencia que verifican compatibilidad automáticamente con la base de conocimiento.</p>
+                    <div class="feature-glow"></div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Scoring Inteligente</h3>
+                    <p>Sistema de puntuación en 165 puntos que evalúa 6 dimensiones diferentes de compatibilidad.</p>
+                    <div class="feature-glow"></div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <h3>Análisis Multidimensional</h3>
+                    <p>Presupuesto, duración, tipo de viaje, clima, actividades y grupo de viajantes analizados simultáneamente.</p>
+                    <div class="feature-glow"></div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Rendimiento</h3>
+                    <p>Procesamiento rápido y respuestas instantáneas con arquitectura optimizada y escalable.</p>
+                    <div class="feature-glow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PROCESO EN 3 PASOS ========== -->
+    <section class="proceso" id="proceso">
+        <div class="container">
+            <div class="section-header">
+                <h2>🚀 El Proceso en 3 Pasos</h2>
+                <p>Simple, rápido y preciso</p>
+            </div>
+            <div class="process-timeline">
+                <!-- Paso 1 -->
+                <div class="process-step">
+                    <div class="step-circle">
+                        <span class="step-number">1</span>
+                        <div class="step-ring"></div>
+                    </div>
+                    <div class="step-content">
+                        <h3>Completa tu Perfil</h3>
+                        <p>Ingresa tus preferencias: presupuesto, duración, tipo de viaje, clima, grupo y actividades favoritas.</p>
+                    </div>
+                </div>
+                <!-- Conector animado -->
+                <div class="process-connector">
+                    <div class="connector-line"></div>
+                    <div class="connector-dot"></div>
+                </div>
+                <!-- Paso 2 -->
+                <div class="process-step">
+                    <div class="step-circle">
+                        <span class="step-number">2</span>
+                        <div class="step-ring"></div>
+                    </div>
+                    <div class="step-content">
+                        <h3>Análisis Inteligente</h3>
+                        <p>El sistema evalúa 11 destinos contra tus 6 dimensiones usando 3 paradigmas programáticos.</p>
+                    </div>
+                </div>
+                <!-- Conector animado -->
+                <div class="process-connector">
+                    <div class="connector-line"></div>
+                    <div class="connector-dot"></div>
+                </div>
+                <!-- Paso 3 -->
+                <div class="process-step">
+                    <div class="step-circle">
+                        <span class="step-number">3</span>
+                        <div class="step-ring"></div>
+                    </div>
+                    <div class="step-content">
+                        <h3>Tu Destino Perfecto</h3>
+                        <p>Recibe tu recomendación con porcentaje de compatibilidad y 3 alternativas adicionales.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ESTADÍSTICAS ========== -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-icon">📍</div><div class="stat-value">11</div><div class="stat-text">Destinos Peruanos</div></div>
+                <div class="stat-card"><div class="stat-icon">⚡</div><div class="stat-value">6</div><div class="stat-text">Dimensiones</div></div>
+                <div class="stat-card"><div class="stat-icon">🧮</div><div class="stat-value">165</div><div class="stat-text">Puntos de Scoring</div></div> 
+                <div class="stat-card"><div class="stat-icon">🎯</div><div class="stat-value">99%</div><div class="stat-text">Precisión</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== DESTINOS DESTACADOS ========== -->
+    <section class="destinations">
+        <div class="container">
+            <div class="section-header">    
+                <h2>🌍 Destinos Disponibles</h2>
+                <p>Explora nuestros 11 destinos turísticos premium en Perú</p>
+            </div>
+            <div class="destinations-grid">
+                <div class="destination-card"><div class="dest-image" style="background-image: url('https://www.boletomachupicchu.com/gutblt/wp-content/uploads/2025/11/viaje-cusco-full.jpg');background-size: cover;background-position: center; background-repeat: no-repeat;"></div><div class="dest-content"><h4>Cusco</h4><p>Sierra Central</p><span class="badge">Cultural</span></div></div>
+                <div class="destination-card"><div class="dest-image"  style="background-image: url('https://media-cdn.tripadvisor.com/media/photo-c/1280x250/0c/91/2b/4f/photo0jpg.jpg');background-size: cover;background-position: center;background-repeat: no-repeat;"></div><div class="dest-content"><h4>Mancora</h4><p>Costa Norte</p><span class="badge">Playa</span></div></div>
+                <div class="destination-card"><div class="dest-image"    style="background-image: url('https://www.karikuy.com/wp-content/uploads/2025/05/PLAZA-ARMAS-HUARAZ-ANDINA-2.jpg.jpg'); background-size: cover;background-position: center;background-repeat: no-repeat;"></div><div class="dest-content"><h4>Huaraz</h4><p>Aventura</p><span class="badge">Montaña</span></div></div>
+                <div class="destination-card"><div class="dest-image"  style="background-image: url('https://www.peru.travel/Contenido/General/Imagen/en/1061/1.1/isla-de-los-uros-desktop.jpg'); background-size: cover; background-position: center;background-repeat: no-repeat;"></div><div class="dest-content"><h4>Puno</h4><p>Lago Titicaca</p><span class="badge">Cultural</span></div></div>
+                <div class="destination-card"><div class="dest-image"  style="background-image: url('https://cuscoperu.b-cdn.net/wp-content/uploads/2025/03/Iquitos.webp'); background-size: cover; background-position: center;background-repeat: no-repeat;"></div><div class="dest-content"><h4>Iquitos</h4><p>Amazonía</p><span class="badge">Naturaleza</span></div></div>
+                <div class="destination-card"><div class="dest-image"  style="background-image: url('https://media.vogue.mx/photos/5e5c5b1f25623100081c437c/master/w_1600%2Cc_limit/Arequipa--paisaje.jpg'); background-size: cover;background-position: center;background-repeat: no-repeat;"></div><div class="dest-content"><h4>Arequipa</h4><p>Sierra Sur</p><span class="badge">Ciudad</span></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA FINAL ========== -->
+    <section class="cta-final">
+        <div class="cta-content">
+            <h2>¿Listo para Tu Próxima Aventura?</h2>
+            <p>Descubre el destino que te espera</p>
+            <a href="/formulario" class="btn btn-primary btn-large">Comenzar Ahora</a>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col"><h4>TravelSmart</h4><p>Sistema inteligente de recomendación de destinos turísticos basado en 3 paradigmas de programación.</p></div>
+                <div class="footer-col"><h4>Navegación</h4><ul><li><a href="/">Inicio</a></li><li><a href="/formulario">Buscar</a></li><li><a href="/about">Sistema</a></li></ul></div>
+                <div class="footer-col"><h4>Información</h4><ul><li><a href="#proceso">Cómo Funciona</a></li><li><a href="/about">Sobre el Sistema</a></li><li><a href="#">Política de Privacidad</a></li></ul></div>
+                <div class="footer-col"><h4>Contacto</h4><p>Desarrollado con tecnología moderna</p><p>Flask • Python • Inteligencia Artificial</p></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2024 TravelSmart. Todos los derechos reservados.</p></div>
+        </div>
+    </footer>
+
+    <!-- ========== SCRIPTS ========== -->
+
+    <!-- Tu main.js (si lo tienes) se cargará después para no solapar -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/Index.js') }}"></script>
+</body>
+</html>
